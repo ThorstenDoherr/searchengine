@@ -457,7 +457,8 @@ program define prediction
 	qui import delimited seml.txt, varn(1) enc(latin1) clear
 	format %8.6f brain
 	format %12.0f searched found
-	format %1.0f equal sample
+	format %1.0f equal
+	cap format %1.0f sample // may not be available for direct predictions without training
 	qui save seml.dta, replace
 	di as text "prediction saved in " as result "seml.dta"
 	cap confirm var sample
